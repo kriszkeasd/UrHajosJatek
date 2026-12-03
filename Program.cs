@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-
 namespace UrHajosJatek
 {
     internal class Program
@@ -15,8 +14,8 @@ namespace UrHajosJatek
         static char ures = ' ';
         static char ellenseg = 'X';
         static char lovedek = '|';
-        static char anyahajo = 'A';
-        
+        static string anyahajo = "H";
+
         static void AlapHelyzet()
         {
             for (int i = 0; i < sor; i++)
@@ -28,7 +27,6 @@ namespace UrHajosJatek
             }
             UjEllensegek();
         }
-
 
         static void UjEllensegek()
         {
@@ -57,7 +55,7 @@ namespace UrHajosJatek
                 }
                 Console.WriteLine();
             }
-            Console.Write($"Pontszám: {pontSzam}   (a/d: mozgás, w: lövés)      ");
+            Console.Write($"\t(a és d: mozgás, w: lövés)");
         }
 
         static void Loves()
@@ -135,7 +133,7 @@ namespace UrHajosJatek
             }
         }
 
-        static void Bemenet()
+        static void Kontrol()
         {
             while (Console.KeyAvailable)
             {
@@ -162,7 +160,7 @@ namespace UrHajosJatek
         static void JatekCiklus()
         {
             Stopwatch ora = Stopwatch.StartNew();
-            long utolsoEllensegLepes = 250;
+            long utolsoEllensegLepes = 400;
             long utolsoLovedekLepes = 0;
             const int ellensegKozMs = 600;
             const int lovedekKozMs = 80;
@@ -170,7 +168,7 @@ namespace UrHajosJatek
             {
                 valtozas = false;
                 long most = ora.ElapsedMilliseconds;
-                Bemenet();
+                Kontrol();
                 if (most - utolsoLovedekLepes >= lovedekKozMs)
                 {
                     LovedekMozgat();
