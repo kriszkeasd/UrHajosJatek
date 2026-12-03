@@ -160,7 +160,7 @@ namespace UrHajosJatek
         static void JatekCiklus()
         {
             Stopwatch ora = Stopwatch.StartNew();
-            long utolsoEllensegLepes = 400;
+            long utolsoEllensegLepes = 500;
             long utolsoLovedekLepes = 0;
             const int ellensegKozMs = 600;
             const int lovedekKozMs = 80;
