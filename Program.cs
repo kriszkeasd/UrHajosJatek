@@ -192,7 +192,6 @@ namespace UrHajosJatek
         {
             Console.CursorVisible = false;
             Console.Clear();
-
             AlapHelyzet();
             PalyaKirajzol();
             JatekCiklus();
