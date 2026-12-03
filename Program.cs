@@ -133,7 +133,7 @@ namespace UrHajosJatek
             }
         }
 
-        static void Kontrol()
+        static void AnyhajoIranyitas()
         {
             while (Console.KeyAvailable)
             {
@@ -168,7 +168,7 @@ namespace UrHajosJatek
             {
                 valtozas = false;
                 long most = ora.ElapsedMilliseconds;
-                Kontrol();
+                AnyhajoIranyitas();
                 if (most - utolsoLovedekLepes >= lovedekKozMs)
                 {
                     LovedekMozgat();
