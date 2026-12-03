@@ -191,7 +191,6 @@ namespace UrHajosJatek
         static void Main(string[] args)
         {
             Console.CursorVisible = false;
-            Console.Clear();
             AlapHelyzet();
             PalyaKirajzol();
             JatekCiklus();
