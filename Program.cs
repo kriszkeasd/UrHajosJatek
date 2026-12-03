@@ -28,6 +28,8 @@ namespace UrHajosJatek
             }
             UjEllensegek();
         }
+
+
         static void UjEllensegek()
         {
             for (int i = 0; i < 3; i++)
