@@ -1,47 +1,45 @@
 ﻿using System.Diagnostics;
-using System.Numerics;
+
 namespace UrHajosJatek
 {
     internal class Program
     {
         static int sor = 20;
         static int oszlop = 40;
-
         static char[,] palya = new char[sor, oszlop];
-        static int[] jateksorIndex = new int[oszlop];
         static int jatekosHely = oszlop / 2;
         static Random r = new Random();
         static int pontSzam = 0;
         static bool jatekVege = false;
+        static bool valtozas = false;
         static char ures = ' ';
         static char ellenseg = 'X';
         static char lovedek = '|';
         static char anyahajo = 'A';
+        
         static void AlapHelyzet()
         {
-            for (int i = 0; i < oszlop / 10; i++)
-            {
-                int index = r.Next(1, 39);
-                palya[0, index] = ellenseg;
-            }
             for (int i = 0; i < sor; i++)
             {
                 for (int j = 0; j < oszlop; j++)
                 {
-                    if (palya[i, j] != ellenseg)
-                    {
-                        palya[i, j] = ures;
-                    }
+                    palya[i, j] = ures;
                 }
             }
+            UjEllensegek();
         }
-        
-            
-         
+        static void UjEllensegek()
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                int index = r.Next(0, oszlop);
+                palya[0, index] = ellenseg;
+            }
+        }
 
         static void PalyaKirajzol()
         {
-            Console.Clear();
+            Console.SetCursorPosition(0, 0);
             for (int i = 0; i < sor; i++)
             {
                 for (int j = 0; j < oszlop; j++)
@@ -57,129 +55,150 @@ namespace UrHajosJatek
                 }
                 Console.WriteLine();
             }
+            Console.Write($"Pontszám: {pontSzam}   (a/d: mozgás, w: lövés)      ");
         }
 
-        static void AnyahajoKirajzol()
+        static void Loves()
         {
-            Console.SetCursorPosition(jatekosHely-1, sor - 1);
-            Console.WriteLine(" ");
-            Console.SetCursorPosition(jatekosHely + 1, sor - 1);
-            Console.WriteLine(" ");
-            Console.SetCursorPosition(jatekosHely, sor - 1);
-            Console.Write(anyahajo);
-        }
+            int sorLovedek = sor - 2;
 
-
-
-        static void EllensegMozgat()
-        {
-            Stopwatch ora = Stopwatch.StartNew();
-            Console.CursorVisible = false;
-
-            long utolsoGyorsEsemeny = 0;
-            long utolsoLassuEsemeny = 0;
-
-            const int gyorsKozMs = 500;
-            const int lassuKozMs = 1000;
-
-            while (ora.ElapsedMilliseconds < 10000 )
+            if (palya[sorLovedek, jatekosHely] == ellenseg)
             {
-                for (int i = 0; i < oszlop / 10; i++)
+                palya[sorLovedek, jatekosHely] = ures;
+                pontSzam++;
+            }
+            else
+            {
+                palya[sorLovedek, jatekosHely] = lovedek;
+            }
+        }
+
+        static void LovedekMozgat()
+        {
+            for (int i = 0; i < sor; i++)
+            {
+                for (int j = 0; j < oszlop; j++)
                 {
-                    int index = r.Next(1, 39);
-                    palya[0, index] = ellenseg;
-                }
-                for (int i = 0; i < sor; i++)
-                {
-                    for (int j = 0; j < oszlop; j++)
+                    if (palya[i, j] == lovedek)
                     {
-                        if (palya[i, j] != ellenseg)
+                        palya[i, j] = ures;
+
+                        if (i > 0)
                         {
-                            palya[i, j] = ures;
-                        }
-                    }
-                }
-
-                long most = ora.ElapsedMilliseconds;
-                if (Console.KeyAvailable)
-                {
-                    char billentyu = Console.ReadKey(true).KeyChar;
-
-                    if (billentyu == 'a' && jatekosHely > 0)
-                    {
-                        jatekosHely--;
-                    }
-                    else if (billentyu == 'd' && jatekosHely < oszlop - 1)
-                    {
-                        jatekosHely++;
-                    }
-                    AnyahajoKirajzol();
-
-                    
-                }
-                if (most - utolsoGyorsEsemeny >= gyorsKozMs)
-                {
-                    for (int i = palya.GetLength(0) - 2; i >= 0; i--)
-                    {
-                        for (int j = 0; j < palya.GetLength(1); j++)
-                        {
-                            if (palya[i, j] == ellenseg)
+                            if (palya[i - 1, j] == ellenseg)
                             {
-                                if (i + 1 == sor - 1)
-                                {
-                                    jatekVege = true;
-                                }
-                                else
-                                {
-                                    palya[i + 1, j] = ellenseg;
-                                    palya[i, j] = ures;
-                                }
+                                palya[i - 1, j] = ures;
+                                pontSzam++;
+                            }
+                            else
+                            {
+                                palya[i - 1, j] = lovedek;
                             }
                         }
                     }
-                PalyaKirajzol();
-                utolsoGyorsEsemeny = most;
                 }
-                if (most - utolsoLassuEsemeny >= lassuKozMs)
-                {
-                    utolsoLassuEsemeny = most;
-                }
-
             }
-            
-           
         }
 
-        static void Lovedek()
+        static void EllensegMozgat()
         {
-            char billentyu = Console.ReadKey(true).KeyChar;
+            for (int i = sor - 2; i >= 0; i--)
+            {
+                for (int j = 0; j < oszlop; j++)
+                {
+                    if (palya[i, j] == ellenseg)
+                    {
+                        palya[i, j] = ures;
 
-            
+                        if (i + 1 == sor - 1)
+                        {
+                            jatekVege = true;
+                            palya[i + 1, j] = ellenseg;
+                        }
+                        else if (palya[i + 1, j] == lovedek)
+                        {
+                            palya[i + 1, j] = ures;
+                            pontSzam++;
+                        }
+                        else
+                        {
+                            palya[i + 1, j] = ellenseg;
+                        }
+                    }
+                }
+            }
+            if (!jatekVege)
+            {
+                UjEllensegek();
+            }
         }
 
-
-
-
-
-
-
-
-
-                static void Main(string[] args)
+        static void Bemenet()
+        {
+            while (Console.KeyAvailable)
             {
-                AlapHelyzet();
-                PalyaKirajzol();
-                EllensegMozgat(); 
-                Lovedek();
-                Console.Clear();
-                Console.WriteLine("==================================");
-                Console.WriteLine("           JÁTÉK VÉGE!            ");
-                Console.WriteLine($"     Elért pontszámod: {pontSzam}");
-                Console.WriteLine("==================================");
+                ConsoleKey billentyu = Console.ReadKey(true).Key;
+
+                if (billentyu == ConsoleKey.A && jatekosHely > 0)
+                {
+                    jatekosHely--;
+                    valtozas = true;
+                }
+                else if (billentyu == ConsoleKey.D && jatekosHely < oszlop - 1)
+                {
+                    jatekosHely++;
+                    valtozas = true;
+                }
+                else if (billentyu == ConsoleKey.W)
+                {
+                    Loves();
+                    valtozas = true;
+                }
             }
+        }
+
+        static void JatekCiklus()
+        {
+            Stopwatch ora = Stopwatch.StartNew();
+            long utolsoEllensegLepes = 250;
+            long utolsoLovedekLepes = 0;
+            const int ellensegKozMs = 600;
+            const int lovedekKozMs = 80;
+            while (!jatekVege)
+            {
+                valtozas = false;
+                long most = ora.ElapsedMilliseconds;
+                Bemenet();
+                if (most - utolsoLovedekLepes >= lovedekKozMs)
+                {
+                    LovedekMozgat();
+                    utolsoLovedekLepes = most;
+                    valtozas = true;
+                }
+                if (most - utolsoEllensegLepes >= ellensegKozMs)
+                {
+                    EllensegMozgat();
+                    utolsoEllensegLepes = most;
+                    valtozas = true;
+                }
+                if (valtozas)
+                {
+                    PalyaKirajzol();
+                }
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            Console.CursorVisible = false;
+            Console.Clear();
+
+            AlapHelyzet();
+            PalyaKirajzol();
+            JatekCiklus();
+            Console.Clear();
+            Console.WriteLine("\t    JÁTÉK VÉGE!");
+            Console.WriteLine($"\tElért pontszámod: {pontSzam}");
         }
     }
-
-
-
-
+}
