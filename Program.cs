@@ -12,9 +12,9 @@ namespace UrHajosJatek
         static bool jatekVege = false;
         static bool valtozas = false;
         static char ures = ' ';
-        static char ellenseg = 'X';
+        static char ellenseg = 'V';
         static char lovedek = '|';
-        static string anyahajo = "H";
+        static string anyahajo = "A";
 
         static void AlapHelyzet()
         {
